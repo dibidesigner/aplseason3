@@ -1,0 +1,5 @@
+export class TeamNotFoundError extends Error { constructor() { super("Team not found."); this.name = "TeamNotFoundError"; } }
+export class DuplicateTeamError extends Error { field: "teamName" | "teamCode"; constructor(field: "teamName" | "teamCode") { super(`A team with this ${field === "teamName" ? "name" : "code"} already exists in this tournament.`); this.name = "DuplicateTeamError"; this.field = field; } }
+export class TeamHasDependenciesError extends Error { constructor(public playerCount: number, public matchCount: number) { super("This team has registered players or match history and cannot be deleted."); this.name = "TeamHasDependenciesError"; } }
+export class TeamTransitionError extends Error { constructor(message: string) { super(message); this.name = "TeamTransitionError"; } }
+export class PlayerDirectoryUnavailableError extends Error { constructor() { super("Player Management is not available yet. Team squad assignments will be enabled when the player directory is implemented."); this.name = "PlayerDirectoryUnavailableError"; } }
